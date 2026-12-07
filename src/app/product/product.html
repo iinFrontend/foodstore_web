@@ -1,3 +1,54 @@
+<div class="toolbar">
+  <h2>Products</h2>
+  <button class="add-btn" (click)="openModal()">+ Add product</button>
+</div>
+
+<!-- your existing .products-grid goes here -->
+
+@if (showModal()) {
+  <div class="backdrop" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h3>New product</h3>
+
+      <form #f="ngForm" (ngSubmit)="save()">
+        <label>
+          Name
+          <input name="name" [(ngModel)]="newFood.name" required />
+        </label>
+
+        <label>
+          Description
+          <textarea name="description" rows="3" [(ngModel)]="newFood.description"></textarea>
+        </label>
+
+        <div class="row">
+          <label>
+            Price
+            <input type="number" name="price" min="0" step="0.01"
+                   [(ngModel)]="newFood.price" required />
+          </label>
+
+          <label>
+            Unit
+            <input name="unit" placeholder="gramm, kg, piece" [(ngModel)]="newFood.unit" required />
+          </label>
+        </div>
+
+        @if (error()) {
+          <p class="error">{{ error() }}</p>
+        }
+
+        <div class="actions">
+          <button type="button" class="secondary" (click)="closeModal()">Cancel</button>
+          <button type="submit" [disabled]="f.invalid || saving()">
+            {{ saving() ? 'Saving...' : 'Save' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
 <div class="products-grid">
   @for (food of foods(); track food.id) {
     <article class="product-card">
@@ -18,3 +69,4 @@
     <p class="empty">No products found.</p>
   }
 </div>
+
