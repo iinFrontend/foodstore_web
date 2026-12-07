@@ -1,28 +1,20 @@
-<table class="products-table">
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Name</th>
-      <th>Description</th>
-      <th>Price</th>
-      <th>Unit</th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    @for (food of foods(); track food.id) {
-      <tr>
-        <td>{{ food.id }}</td>
-        <td>{{ food.name }}</td>
-        <td>{{ food.description }}</td>
-        <td>{{ food.price }}</td>
-        <td>{{ food.unit }}</td>
-        <td><button (click)="remove(food.id!)">Delete</button></td>
-      </tr>
-    } @empty {
-      <tr>
-        <td colspan="6">No products found.</td>
-      </tr>
-    }
-  </tbody>
-</table>
+<div class="products-grid">
+  @for (food of foods(); track food.id) {
+    <article class="product-card">
+      <div class="card-top">
+        <span class="card-id">#{{ food.id }}</span>
+        <span class="card-unit">{{ food.unit }}</span>
+      </div>
+
+      <h3 class="card-name">{{ food.name }}</h3>
+      <p class="card-desc">{{ food.description }}</p>
+
+      <div class="card-bottom">
+        <strong class="card-price">{{ food.price }}</strong>
+        <button (click)="remove(food.id!)">Delete</button>
+      </div>
+    </article>
+  } @empty {
+    <p class="empty">No products found.</p>
+  }
+</div>

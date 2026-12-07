@@ -1,36 +1,86 @@
-.products-table {
-  width: 100%;
-  border-collapse: collapse;
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
   background: #fff;
-  border-radius: 12px;
-  overflow: hidden;
+  border-radius: 16px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.products-table th,
-.products-table td {
-  padding: 0.75rem 1rem;
-  text-align: left;
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
-.products-table thead {
-  background: #e4572e;
-  color: #fff;
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
 }
 
-.products-table tbody tr:nth-child(even) {
-  background: #fdf6f3;
+.card-id {
+  font-size: 0.8rem;
+  color: #999;
 }
 
-.products-table tbody tr:hover {
+.card-unit {
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
   background: #fdeee9;
+  color: #e4572e;
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
-.products-table button {
-  padding: 0.35rem 0.8rem;
+.card-name {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+  color: #222;
+  text-transform: capitalize;
+}
+
+.card-desc {
+  flex: 1;
+  margin: 0 0 1rem;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-price {
+  font-size: 1.15rem;
+  color: #e4572e;
+}
+
+.card-bottom button {
+  padding: 0.4rem 0.9rem;
   border: none;
   border-radius: 999px;
   background: #e4572e;
   color: #fff;
   cursor: pointer;
+  transition: background 0.2s;
+}
+
+.card-bottom button:hover {
+  background: #c9441f;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #888;
 }
