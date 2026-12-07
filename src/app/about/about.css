@@ -1,0 +1,30 @@
+.about {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.about h1 {
+  margin-top: 0;
+  color: #e4572e;
+}
+
+.about p {
+  color: #555;
+  line-height: 1.6;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.info h3 {
+  margin: 0 0 0.25rem;
+  color: #222;
+}
